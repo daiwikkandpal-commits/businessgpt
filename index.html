@@ -5,7 +5,13 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#2563EB" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="IGCSE Mark" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600;1,9..144,700&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet" />
@@ -1156,6 +1162,32 @@ nav.nav-compact .sr-nav .sr-nav-t, nav.nav-compact .sr-nav kbd { display: none; 
 nav.nav-compact .sr-nav { padding: 0 11px; }
 nav.nav-compact > .container.nav-inner { gap: 12px; }
 nav.nav-compact #navName { display: none; }
+
+/* ═══ Installable app (PWA) ═══ */
+html.is-app .app-get, html.is-app .app-bar { display: none !important; }
+.app-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900; display: none; align-items: center; gap: 12px;
+  background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 18px; padding: 12px 12px 12px 14px;
+  box-shadow: 0 18px 40px rgba(15,30,46,.18); animation: appBarIn .35s ease both; }
+.app-bar.show { display: flex; }
+@keyframes appBarIn { from { transform: translateY(30px); opacity: 0 } to { transform: none; opacity: 1 } }
+.app-bar img { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; }
+.app-bar .ab-t { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--text2); }
+.app-bar .ab-t b { display: block; font-size: 14.5px; color: var(--text); }
+.app-bar .ab-go { background: var(--blue-500, #2563eb); color: #fff; border: 0; border-radius: 999px; padding: 10px 16px; font: 600 13.5px Sora, sans-serif; cursor: pointer; }
+.app-bar .ab-x { background: none; border: 0; color: var(--text3); font-size: 20px; line-height: 1; padding: 4px 6px; cursor: pointer; }
+.app-modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: flex-end; justify-content: center; background: rgba(15,23,42,.5); backdrop-filter: blur(4px); }
+.app-modal.show { display: flex; }
+.app-sheet { background: var(--surface, #fff); color: var(--text); width: 100%; max-width: 440px; border-radius: 24px 24px 0 0; padding: 26px 24px 30px; animation: appBarIn .3s ease both; }
+@media (min-width: 640px) { .app-modal { align-items: center; } .app-sheet { border-radius: 24px; } }
+.app-sheet .as-h { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.app-sheet .as-h img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 4px 14px rgba(15,30,46,.12); }
+.app-sheet h3 { font-size: 19px; margin: 0 0 2px; }
+.app-sheet .as-sub { font-size: 13px; color: var(--text3); }
+.app-sheet ol { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: s; }
+.app-sheet li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; font-size: 14.5px; line-height: 1.45; border-top: 1px solid var(--border); }
+.app-sheet li::before { content: counter(s); flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-500, #2563eb); color: #fff; font: 700 13px/26px Sora, sans-serif; text-align: center; }
+.app-sheet li svg { vertical-align: -4px; }
+.app-sheet .as-ok { width: 100%; background: var(--blue-500, #2563eb); color: #fff; border: 0; border-radius: 14px; padding: 13px; font: 600 15px Sora, sans-serif; cursor: pointer; }
 /* nav auto-collapse: JS adds .nav-collapsed when links don't fit (zoom, long name, signed in) */
 nav.nav-collapsed .nav-hamburger { display: flex !important; }
 nav.nav-collapsed .nav-links {
@@ -1657,6 +1689,7 @@ html:not([data-theme="dark"]) .section-title{color:#0B1526}
       <div class="hx-actions">
         <a href="#" onclick="showMarker();return false" class="hx-btn hx-btn-main">Start marking free <span aria-hidden="true">→</span></a>
         <a href="#features" class="hx-btn hx-btn-alt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg>See how it works</a>
+        <a href="#" onclick="igmInstall();return false" class="hx-btn hx-btn-alt app-get"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Get the app</a>
       </div>
       <div class="sr-inline sr-inline-hero" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -19717,6 +19750,65 @@ function showAuthWall() {
   if(window.MutationObserver){ var mo=new MutationObserver(q); ['navUser','navCta'].forEach(function(id){var e=document.getElementById(id); if(e) mo.observe(e,{attributes:true,attributeFilter:['style']});}); }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(q);
   window.fitNav=q; q();
+})();
+</script>
+<div class="app-bar" id="appBar" role="dialog" aria-label="Install the IGCSE Mark app">
+  <img src="icons/icon-192.png" alt="" />
+  <div class="ab-t"><b>Get the IGCSE Mark app</b>Open it straight from your home screen.</div>
+  <button class="ab-go" onclick="igmInstall()">Install</button>
+  <button class="ab-x" aria-label="Dismiss" onclick="igmDismissApp()">&times;</button>
+</div>
+<div class="app-modal" id="appModal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="app-sheet" role="dialog" aria-label="How to install">
+    <div class="as-h"><img src="icons/icon-192.png" alt="" /><div><h3>Install IGCSE Mark</h3><div class="as-sub" id="appModalSub">Takes 10 seconds. It's free.</div></div></div>
+    <ol id="appSteps"></ol>
+    <button class="as-ok" onclick="document.getElementById('appModal').classList.remove('show')">Got it</button>
+  </div>
+</div>
+<script>
+/* installable app: service worker, install prompt, iOS instructions */
+(function () {
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add('is-app');
+  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  var deferred = null, ua = navigator.userAgent;
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isMobile = isIOS || /android/i.test(ua);
+  var dismissed = function () { try { return +localStorage.getItem('igm_app_x') > Date.now(); } catch (e) { return false; } };
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; maybeBar(); });
+  addEventListener('appinstalled', function () { deferred = null; document.getElementById('appBar').classList.remove('show'); document.documentElement.classList.add('is-app'); });
+  function maybeBar() {
+    if (standalone || dismissed() || !isMobile) return;
+    if (!deferred && !isIOS) return;
+    setTimeout(function () { document.getElementById('appBar').classList.add('show'); }, 4000);
+  }
+  if (isIOS) maybeBar();
+  var SHARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  function steps(list, sub) {
+    document.getElementById('appSteps').innerHTML = list.map(function (x) { return '<li><span>' + x + '</span></li>'; }).join('');
+    if (sub) document.getElementById('appModalSub').textContent = sub;
+    document.getElementById('appModal').classList.add('show');
+  }
+  window.igmInstall = function () {
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.finally(function () { deferred = null; document.getElementById('appBar').classList.remove('show'); });
+      return;
+    }
+    if (standalone) return;
+    if (isIOS) return steps(['Tap the <b>Share</b> button ' + SHARE + ' in Safari\'s toolbar.', 'Scroll down and tap <b>Add to Home Screen</b>.', 'Tap <b>Add</b>. IGCSE Mark is now on your home screen.'], 'Open this page in Safari first if you\'re in another app.');
+    if (/android/i.test(ua)) return steps(['Tap the <b>\u22ee menu</b> at the top right of Chrome.', 'Tap <b>Install app</b> or <b>Add to Home screen</b>.', 'Tap <b>Install</b>.']);
+    if (/safari/i.test(ua) && !/chrome|chromium|edg/i.test(ua)) return steps(['In Safari\'s menu bar, click <b>File</b>.', 'Click <b>Add to Dock</b>.', 'Click <b>Add</b>. IGCSE Mark opens like an app.']);
+    steps(['Look for the <b>install icon</b> at the right of the address bar.', 'Or open the browser menu and choose <b>Install IGCSE Mark</b>.', 'Click <b>Install</b>. It opens in its own window.'], 'Works in Chrome and Edge.');
+  };
+  window.igmDismissApp = function () {
+    document.getElementById('appBar').classList.remove('show');
+    try { localStorage.setItem('igm_app_x', Date.now() + 14 * 864e5); } catch (e) {}
+  };
+  /* app shortcuts */
+  var h = location.hash;
+  if (h === '#topical' && window.showTopical) setTimeout(window.showTopical, 300);
+  if (h === '#pastpapers' && window.showPastPapers) setTimeout(window.showPastPapers, 300);
 })();
 </script>
 </body>
