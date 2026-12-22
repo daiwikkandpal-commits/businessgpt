@@ -1188,6 +1188,14 @@ html.is-app .app-get, html.is-app .app-bar { display: none !important; }
 .app-sheet li::before { content: counter(s); flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--blue-500, #2563eb); color: #fff; font: 700 13px/26px Sora, sans-serif; text-align: center; }
 .app-sheet li svg { vertical-align: -4px; }
 .app-sheet .as-ok { width: 100%; background: var(--blue-500, #2563eb); color: #fff; border: 0; border-radius: 14px; padding: 13px; font: 600 15px Sora, sans-serif; cursor: pointer; }
+
+/* very small phones: keep logo, search, level switch and menu on one line */
+@media (max-width: 380px) {
+  nav .lvl-seg-nav button { padding: 6px 8px !important; font-size: 11.5px !important; }
+  nav .nav-logo img { width: 40px !important; height: 40px !important; }
+  nav > .container.nav-inner { gap: 6px !important; padding-left: 12px !important; padding-right: 12px !important; }
+  nav .sr-nav { display: none !important; }
+}
 /* nav auto-collapse: JS adds .nav-collapsed when links don't fit (zoom, long name, signed in) */
 nav.nav-collapsed .nav-hamburger { display: flex !important; }
 nav.nav-collapsed .nav-links {
@@ -1620,7 +1628,7 @@ html:not([data-theme="dark"]) .section-title{color:#0B1526}
     </ul>
     <div style="display:flex;align-items:center;gap:10px">
       <button class="sr-nav" onclick="srOpen()" aria-label="Search" title="Search papers, topics and pages"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-nav-t">Search</span><kbd id="srKbd">⌘K</kbd></button>
-      <div class="lvl-seg lvl-seg-nav" title="Choose your level"><button data-lvl="igcse" onclick="setLevel('igcse')">IGCSE</button><button data-lvl="as" onclick="setLevel('as')">AS</button></div>
+      <div class="lvl-seg lvl-seg-nav" title="Choose your level"><button data-lvl="igcse" onclick="setLevel('igcse')">IGCSE</button><button data-lvl="as" onclick="setLevel('as')">AS</button><button data-lvl="al" onclick="setLevel('al')">A Level</button></div>
       <button class="dark-toggle" id="darkToggle" onclick="toggleDark()" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
       <div class="nav-cta" id="navCta" style="display:none">
         <a href="auth.html" class="btn-ghost" id="navSignin">Sign in</a>
@@ -1662,7 +1670,8 @@ html:not([data-theme="dark"]) .section-title{color:#0B1526}
     <p>We'll show you the right past papers and practice. You can switch any time from the top bar.</p>
     <div class="level-opts">
       <button onclick="setLevel('igcse')"><b>IGCSE</b><span>Business, Economics, Accounting, Maths, Sciences and more</span></button>
-      <button onclick="setLevel('as')"><b>AS Level</b><span>Business 9609, Economics 9708, Accounting 9706</span></button>
+      <button onclick="setLevel('as')"><b>AS Level</b><span>Business, Economics, Accounting, Maths, CS and Sciences</span></button>
+      <button onclick="setLevel('al')"><b>A Level</b><span>Second-year papers for the same subjects</span></button>
     </div>
   </div>
 </div>
@@ -2007,10 +2016,10 @@ html:not([data-theme="dark"]) .section-title{color:#0B1526}
 .lvl-seg-side{display:flex;width:100%}.lvl-seg-side button{flex:1}
 .level-modal{position:fixed;inset:0;background:rgba(15,30,46,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:3000;padding:20px}
 .level-modal.show{display:flex}
-.level-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:30px;max-width:520px;width:100%;box-shadow:0 30px 80px rgba(15,30,46,.25);animation:heroFadeUp .3s ease}
+.level-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:30px;max-width:640px;width:100%;box-shadow:0 30px 80px rgba(15,30,46,.25);animation:heroFadeUp .3s ease}
 .level-card h3{font-size:24px;font-weight:700;letter-spacing:-.4px;color:var(--text);margin-bottom:8px}
 .level-card p{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px}
-.level-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.level-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .level-opts button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;font-family:'Sora',sans-serif;transition:border-color .15s,transform .15s,box-shadow .15s}
 .level-opts button:hover{border-color:var(--blue-500);transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,99,235,.15)}
 .level-opts b{display:block;font-size:18px;color:var(--text);margin-bottom:6px}
@@ -3843,7 +3852,7 @@ const PP_SUBJECTS = {
 };
 const ppLevelOf = k => PP_SUBJECTS[k].level || 'igcse';
 // A Level past papers live beside AS: the rest of the site treats them as AS
-const ppSiteLv = k => ppLevelOf(k) === 'al' ? 'as' : ppLevelOf(k);
+const ppSiteLv = k => ppLevelOf(k);
 const LEVEL_NAME = { igcse: 'Cambridge IGCSE', as: 'Cambridge International AS Level', al: 'Cambridge International A Level' };
 
 // ── Site-wide level (IGCSE / AS Level) ──
@@ -17177,6 +17186,14 @@ function showAuthWall() {
       <button id="tpS-aschem" class="tp-tab" onclick="tpSetSubject('aschem')" style="display:none">Chemistry 9701</button>
       <button id="tpS-asbio" class="tp-tab" onclick="tpSetSubject('asbio')" style="display:none">Biology 9700</button>
       <button id="tpS-phys" class="tp-tab" onclick="tpSetSubject('phys')">Physics</button>
+      <button id="tpS-alecon" class="tp-tab" onclick="tpSetSubject('alecon')" style="display:none">Economics 9708</button>
+      <button id="tpS-albus" class="tp-tab" onclick="tpSetSubject('albus')" style="display:none">Business 9609</button>
+      <button id="tpS-alacc" class="tp-tab" onclick="tpSetSubject('alacc')" style="display:none">Accounting 9706</button>
+      <button id="tpS-almaths" class="tp-tab" onclick="tpSetSubject('almaths')" style="display:none">Maths 9709</button>
+      <button id="tpS-alcs" class="tp-tab" onclick="tpSetSubject('alcs')" style="display:none">Computer Science 9618</button>
+      <button id="tpS-alphys" class="tp-tab" onclick="tpSetSubject('alphys')" style="display:none">Physics 9702</button>
+      <button id="tpS-alchem" class="tp-tab" onclick="tpSetSubject('alchem')" style="display:none">Chemistry 9701</button>
+      <button id="tpS-albio" class="tp-tab" onclick="tpSetSubject('albio')" style="display:none">Biology 9700</button>
     </div>
     <div class="tp-mode">
       <button id="tpTab-gen" onclick="tpSetMode('gen')"></button>
@@ -17295,6 +17312,38 @@ function showAuthWall() {
             units: {1:'Cells, molecules and genetic information',2:'Transport, exchange, disease and immunity'},
             exact: true,
             convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    alecon: { level: 'al', url: 'topical_alecon.json', name: 'A Level Economics 9708', short: 'A Level Economics', marking: false, papers: [3, 4], mcq: [3],
+            pLabel: { 3: 'Paper 3 · Multiple choice', 4: 'Paper 4 · Data response and essays' },
+            units: {7:'The price system and the microeconomy',8:'Government microeconomic intervention',9:'The macroeconomy',10:'Government macroeconomic intervention',11:'International economic issues'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    albus: { level: 'al', url: 'topical_albus.json', name: 'A Level Business 9609', short: 'A Level Business', marking: false, papers: [3, 4],
+            pLabel: { 3: 'Paper 3 · Case study', 4: 'Paper 4 · Business strategy' },
+            units: {6:'Business and its environment',7:'Human resource management',8:'Marketing',9:'Operations management',10:'Finance and accounting',11:'Strategic management'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    alacc: { level: 'al', url: 'topical_alacc.json', name: 'A Level Accounting 9706', short: 'A Level Accounting', marking: false, papers: [3, 4],
+            pLabel: { 3: 'Paper 3 · Financial accounting', 4: 'Paper 4 · Cost and management' },
+            units: {1:'Financial accounting',2:'Cost and management accounting'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    almaths: { level: 'al', url: 'topical_almaths.json', name: 'A Level Mathematics 9709', short: 'A Level Maths', marking: false, papers: [3, 6],
+            pLabel: { 3: 'Paper 3 · Pure Mathematics 3', 6: 'Paper 6 · Probability & Statistics 2' },
+            units: {3:'Pure Mathematics 3',6:'Probability & Statistics 2'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    alcs: { level: 'al', url: 'topical_alcs.json', name: 'A Level Computer Science 9618', short: 'A Level Computer Science', marking: false, papers: [3, 4],
+            pLabel: { 3: 'Paper 3 · Advanced theory', 4: 'Paper 4 · Practical' },
+            units: {3:'Advanced theory',4:'Further problem-solving and programming'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    alphys: { level: 'al', url: 'topical_alphys.json', name: 'A Level Physics 9702', short: 'A Level Physics', marking: false, papers: [4],
+            pLabel: { 4: 'Paper 4 · A Level structured questions' },
+            units: {1:'Circular motion, gravity, thermal physics and oscillations',2:'Fields, capacitance and alternating currents',3:'Quantum, nuclear, medical physics and astronomy'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    alchem: { level: 'al', url: 'topical_alchem.json', name: 'A Level Chemistry 9701', short: 'A Level Chemistry', marking: false, papers: [4],
+            pLabel: { 4: 'Paper 4 · A Level structured questions' },
+            units: {1:'Physical chemistry',2:'Inorganic chemistry',3:'Organic chemistry and analysis'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
+    albio: { level: 'al', url: 'topical_albio.json', name: 'A Level Biology 9700', short: 'A Level Biology', marking: false, papers: [4],
+            pLabel: { 4: 'Paper 4 · A Level structured questions' },
+            units: {1:'Energy and respiration, photosynthesis',2:'Homeostasis, control and coordination',3:'Inheritance, selection and evolution',4:'Classification, biodiversity and genetic technology'},
+            exact: true, convert: function (d) { return TP_SUBJ.asacc.convert(d); } },
     maths: { url: 'topical_maths.json', name: 'IGCSE Mathematics 0580', marking: false, papers: [1, 2, 3, 4],
             pLabel: { 1: 'Paper 1 · Core', 2: 'Paper 2 · Extended', 3: 'Paper 3 · Core', 4: 'Paper 4 · Extended' },
             units: {1:'Number',2:'Algebra and graphs',3:'Coordinate geometry',4:'Geometry',5:'Mensuration',6:'Trigonometry',7:'Transformations and vectors',8:'Probability',9:'Statistics'},
@@ -17378,12 +17427,12 @@ function showAuthWall() {
   };
   // AS Level has no topical yet: show the placeholder instead. Returns true when AS is showing.
   window.tpApplyLevel = function () {
-    var lv = siteLevel === 'as' ? 'as' : 'igcse';
+    var lv = (siteLevel === 'as' || siteLevel === 'al') ? siteLevel : 'igcse';
     var show = function (id, v) { var e = document.getElementById(id); if (e) e.style.display = v; };
     show('tpAsSoon', 'none'); show('tpSubjSeg', 'flex'); show('tpBusWrap', '');
     var page = document.getElementById('topicalPage');
     if ((TP_SUBJ[tp.subj].level || 'igcse') !== lv) {
-      if (page && page.style.display === 'block') { tpSetSubject(lv === 'as' ? 'asacc' : 'bus'); return true; }
+      if (page && page.style.display === 'block') { tpSetSubject({ igcse: 'bus', as: 'asacc', al: 'alecon' }[lv]); return true; }
       return false;
     }
     Object.keys(TP_SUBJ).forEach(function (k) { var b = document.getElementById('tpS-' + k); if (b) b.style.display = (TP_SUBJ[k].level || 'igcse') === lv ? '' : 'none'; });
@@ -17848,12 +17897,12 @@ function showAuthWall() {
         if (wkey(q) === lastW) return;
         lastW = wkey(q); qn++;
         var parts = qs.filter(function (x) { return wkey(x) === lastW; }), gm = 0;
-        parts.forEach(function (x) { gm += x.marks; });
-        h += '<section class="tpx-block exact"><div class="tpx-block-h"><div class="tpx-qtitle"><span class="tpx-qbig">Question ' + qn + '</span><span class="tpx-qtot">' + gm + ' marks</span></div>' +
+        var noMk = false; parts.forEach(function (x) { gm += +x.marks || 0; if (!+x.marks) noMk = true; });
+        h += '<section class="tpx-block exact"><div class="tpx-block-h"><div class="tpx-qtitle"><span class="tpx-qbig">Question ' + qn + '</span><span class="tpx-qtot">' + (noMk ? '' : gm + ' marks') + '</span></div>' +
           '<div class="tpx-block-src">📄 ' + srcPaper(q) + ' · Question ' + ((String(q.qNum).match(/^\d+/) || [''])[0]) + ' ' + qpLink(q) + '<button class="tpx-askb" onclick="tpAsk(' + i + ', true)">💬 Ask AI about this question</button></div></div>' +
           '<div class="tpx-legend"><div class="tpx-block-k">Topics in this question</div>' + parts.map(function (x) {
             var mine = !!tp.gSel[key(x)];
-            return '<div class="tpx-lrow' + (mine ? ' mine' : '') + '"><b>' + esc(partOf(x) || ('Q' + x.qNum)) + '</b><span>' + (mine ? '● ' : '') + esc(x.subtopic) + '</span><i>[' + x.marks + ']</i></div>';
+            return '<div class="tpx-lrow' + (mine ? ' mine' : '') + '"><b>' + esc(partOf(x) || ('Q' + x.qNum)) + '</b><span>' + (mine ? '● ' : '') + esc(x.subtopic) + '</span><i>' + (+x.marks ? '[' + x.marks + ']' : '') + '</i></div>';
           }).join('') + '</div>' +
           '<div class="tpx-pages">' + (q.pages && q.pages.length ? q.pages.map(function (src) { return '<img src="' + esc(imgUrl(src)) + '" alt="Past paper page" loading="lazy">'; }).join('') : ctxHtml(q)) + '</div>' +
           '<details class="tpx-ms"><summary>Show mark scheme</summary>' + parts.map(function (x) {
@@ -18299,7 +18348,7 @@ function showAuthWall() {
     } else if (!isMS) {
       cover += '<div class="box" style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Score</h3><b style="font-size:14pt">______ / ' + max + '</b></div>';
     }
-    cover += '<div class="disc">Questions are taken from Cambridge ' + (cfg.level === 'as' ? 'International AS Level' : 'IGCSE') + ' past papers and grouped by topic. IGCSE Mark is not affiliated with Cambridge University Press &amp; Assessment.</div></div>';
+    cover += '<div class="disc">Questions are taken from Cambridge ' + (cfg.level === 'as' ? 'International AS Level' : cfg.level === 'al' ? 'International A Level' : 'IGCSE') + ' past papers and grouped by topic. IGCSE Mark is not affiliated with Cambridge University Press &amp; Assessment.</div></div>';
 
     // ── body ──
     var body = '';
@@ -19444,7 +19493,7 @@ function showAuthWall() {
 <script>
 (function () {
   function initLevel() {
-    if (siteLevel === 'igcse' || siteLevel === 'as') setLevel(siteLevel, true);
+    if (siteLevel === 'igcse' || siteLevel === 'as' || siteLevel === 'al') setLevel(siteLevel, true);
     else setTimeout(function () { if (!siteLevel) { var m = document.getElementById('levelModal'); if (m) m.classList.add('show'); } }, 900);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLevel); else initLevel();
@@ -19476,7 +19525,7 @@ function showAuthWall() {
 </div>
 <script>
 (function () {
-  var TOPIC_INDEX = {"bus":["Added value and opportunity cost","Business growth and size","Business objectives","Business sectors","Cash flow","Communication","Costs and break-even","Customer relationships","Economic factors","Employment issues and trade unions","Entrepreneurs and start-ups","Environmental and ethical issues","Globalisation and international trade","Government and legal controls","Income statement and profit","Inventory control","Leadership styles","Lean production","Location","Market research","Market segmentation and market types","Marketing mix","Motivation","Organisational structure and management","Place and distribution","Price","Product","Production methods","Productivity, efficiency and capacity","Promotion and packaging","Quality","Ratios and using accounts","Recruitment and selection","Sources of finance","Stakeholders","Statement of financial position","Training","Types of business ownership"],"econ":["1.1 The nature of the basic economic problem","1.2 Factors of production","1.3 Opportunity cost","1.4 Production possibility curve (PPC) diagrams","2.1 Microeconomics and macroeconomics","2.10 Mixed economic system","2.2 Demand","2.3 Supply","2.4 Price determination","2.5 Price changes","2.6 Price elasticity of demand (PED)","2.7 Price elasticity of supply (PES)","2.8 Market economic system","2.9 Market failure","3.1 Money and banking","3.2 Households","3.3 Workers","3.4 Firms","3.5 Firms and production","3.6 Firms' costs, revenue and objectives","3.7 Types of markets","4.1 The role of government","4.2 Fiscal policy","4.3 Monetary policy","4.4 Supply-side policy","4.5 Economic growth","4.6 Employment and unemployment","4.7 Inflation","5.1 Living standards","5.2 Poverty","5.3 Population","5.4 Differences in economic development between countries","6.1 Specialisation and free trade","6.2 Globalisation and trade restrictions","6.3 Foreign exchange rates","6.4 Current account of the balance of payments"],"acc":["1 Introduction to accounting","10 Accounting rules","11 Other payables and other receivables","12 Accounting for depreciation and disposal of non-current assets","13 Irrecoverable debts and provisions for doubtful debts","14 Bank reconciliation statements","15 Journal entries and correction of errors","16 Control accounts","17 Incomplete records","18 Accounts of clubs and societies","19 Partnerships","2 Double entry book-keeping Part A","20 Manufacturing accounts","21 Limited companies","22 Analysis and interpretation","3 The trial balance","4 Double entry book-keeping Part B","5 Petty cash books","6 Business documents","7 Books of prime entry","8 Financial statements Part A","9 Financial statements Part B"],"maths":["Algebra and graphs","Coordinate geometry","Geometry","Mensuration","Number","Probability","Statistics","Transformations and vectors","Trigonometry"],"phys":["1.1 Physical quantities and measurement","1.2 Motion","1.3 Mass and weight","1.4 Density","1.5 Forces","1.6 Momentum","1.7 Energy, work and power","1.8 Pressure","2.1 Kinetic particle model of matter","2.2 Thermal properties and temperature","2.3 Transfer of thermal energy","3.1 General properties of waves","3.2 Light","3.3 Electromagnetic spectrum","3.4 Sound","4.1 Simple magnetism","4.2 Electrical quantities","4.3 Electric circuits","4.4 Electrical safety","4.5 Electromagnetic effects","5.1 The nuclear model of the atom","5.2 Radioactivity","6.1 Earth and the Solar System","6.2 Stars and the Universe"],"asacc":["1 Double-entry bookkeeping: cash transactions","10 Accruals and prepayments","11 Depreciation of non-current assets","12 Irrecoverable debts","13 Bank reconciliation statements","14 Control accounts","15 The correction of errors","16 Incomplete records","18 Partnership accounts","19 Partnership changes","2 Double-entry bookkeeping: credit transactions","20 Manufacturing accounts","21 Limited company accounts","22 Limited companies: further considerations","23 Non-profit making organisations","24 Statements of cash flows","25 Auditing and stewardship","26 International accounting standards","27 Computerised accounting systems","28 Business acquisition and merger","3 Books of prime entry","30 Accounting information for stakeholders","31 Analysis and communication of accounting information","32 Costing of materials and labour","33 Absorption costing","34 Unit, job and batch costing","35 Marginal costing","37 Budgeting and budgetary control","5 Classification of accounts and division of the ledger","6 The trial balance","7 Statement of profit or loss","8 Statements of financial position for sole traders","9 Accounting concepts"],"asecon":["1.1 Scarcity, choice and opportunity cost","1.2 Economic methodology","1.3 Factors of production","1.4 Resource allocation in different economic systems","1.5 Production possibility curves","1.6 Classification of goods and services","2.1 Demand and supply curves","2.2 Price elasticity, income elasticity and cross elasticity of demand","2.3 Price elasticity of supply","2.4 The interaction of demand and supply","2.5 Consumer and producer surplus","3.1 Reasons for government intervention in markets","3.2 Methods and effects of government intervention in markets","3.3 Addressing income and wealth inequality","4.1 National income statistics","4.2 Introduction to the circular flow of income","4.3 Aggregate demand and aggregate supply analysis","4.4 Economic growth","4.5 Unemployment","4.6 Price stability","5.1 Government macroeconomic policy objectives","5.2 Fiscal policy","5.3 Monetary policy","5.4 Supply-side policy","6.1 The reasons for international trade","6.2 Protectionism","6.3 Current account of the balance of payments","6.4 Exchange rates","6.5 Policies to correct imbalances in the current account"],"asbus":["1.1 Enterprise","1.2 Business structure","1.3 Size of business","1.4 Business objectives","1.5 Stakeholders in a business","2.1 Human resource management","2.2 Motivation","2.3 Management","3.1 The nature of marketing","3.2 Market research","3.3 The marketing mix","4.1 The nature of operations","4.2 Inventory management","4.3 Capacity utilisation and outsourcing","5.1 Business finance","5.2 Sources of finance","5.3 Forecasting and managing cash flows","5.4 Costs","5.5 Budgets"],"asmaths":["1.1 Quadratics","1.2 Functions","1.3 Coordinate geometry","1.4 Circular measure","1.5 Trigonometry","1.6 Series","1.7 Differentiation","1.8 Integration","4.1 Forces and equilibrium","4.2 Kinematics of motion in a straight line","4.3 Momentum","4.4 Newton's laws of motion","4.5 Energy, work and power","5.1 Representation of data","5.2 Permutations and combinations","5.3 Probability","5.4 Discrete random variables","5.5 The normal distribution"],"ascs":["1 Information representation","10 Data types and structures","11 Programming","12 Software development","2 Communication","3 Hardware","4 Processor fundamentals","5 System software","6 Security, privacy and data integrity","7 Ethics and ownership","8 Databases","9 Algorithm design and problem-solving"],"asphys":["1 Physical quantities and units","10 D.C. circuits","11 Particle physics","2 Kinematics","3 Dynamics","4 Forces, density and pressure","5 Work, energy and power","6 Deformation of solids","7 Waves","8 Superposition","9 Electricity"],"aschem":["1 Atomic structure","10 Group 2","11 Group 17","12 Nitrogen and sulfur","13 Introduction to organic chemistry","14 Hydrocarbons","15 Halogen compounds","16 Hydroxy compounds","17 Carbonyl compounds","18 Carboxylic acids and derivatives","19 Nitrogen compounds","2 Atoms, molecules and stoichiometry","20 Polymerisation","21 Organic synthesis","22 Analytical techniques","3 Chemical bonding","4 States of matter","5 Chemical energetics","6 Electrochemistry","7 Equilibria","8 Reaction kinetics","9 The Periodic Table: chemical periodicity"],"asbio":["1 Cell structure","10 Infectious diseases","11 Immunity","2 Biological molecules","3 Enzymes","4 Cell membranes and transport","5 The mitotic cell cycle","6 Nucleic acids and protein synthesis","7 Transport in plants","8 Transport in mammals","9 Gas exchange"]};
+  var TOPIC_INDEX = {"bus":["Added value and opportunity cost","Business growth and size","Business objectives","Business sectors","Cash flow","Communication","Costs and break-even","Customer relationships","Economic factors","Employment issues and trade unions","Entrepreneurs and start-ups","Environmental and ethical issues","Globalisation and international trade","Government and legal controls","Income statement and profit","Inventory control","Leadership styles","Lean production","Location","Market research","Market segmentation and market types","Marketing mix","Motivation","Organisational structure and management","Place and distribution","Price","Product","Production methods","Productivity, efficiency and capacity","Promotion and packaging","Quality","Ratios and using accounts","Recruitment and selection","Sources of finance","Stakeholders","Statement of financial position","Training","Types of business ownership"],"econ":["1.1 The nature of the basic economic problem","1.2 Factors of production","1.3 Opportunity cost","1.4 Production possibility curve (PPC) diagrams","2.1 Microeconomics and macroeconomics","2.10 Mixed economic system","2.2 Demand","2.3 Supply","2.4 Price determination","2.5 Price changes","2.6 Price elasticity of demand (PED)","2.7 Price elasticity of supply (PES)","2.8 Market economic system","2.9 Market failure","3.1 Money and banking","3.2 Households","3.3 Workers","3.4 Firms","3.5 Firms and production","3.6 Firms' costs, revenue and objectives","3.7 Types of markets","4.1 The role of government","4.2 Fiscal policy","4.3 Monetary policy","4.4 Supply-side policy","4.5 Economic growth","4.6 Employment and unemployment","4.7 Inflation","5.1 Living standards","5.2 Poverty","5.3 Population","5.4 Differences in economic development between countries","6.1 Specialisation and free trade","6.2 Globalisation and trade restrictions","6.3 Foreign exchange rates","6.4 Current account of the balance of payments"],"acc":["1 Introduction to accounting","10 Accounting rules","11 Other payables and other receivables","12 Accounting for depreciation and disposal of non-current assets","13 Irrecoverable debts and provisions for doubtful debts","14 Bank reconciliation statements","15 Journal entries and correction of errors","16 Control accounts","17 Incomplete records","18 Accounts of clubs and societies","19 Partnerships","2 Double entry book-keeping Part A","20 Manufacturing accounts","21 Limited companies","22 Analysis and interpretation","3 The trial balance","4 Double entry book-keeping Part B","5 Petty cash books","6 Business documents","7 Books of prime entry","8 Financial statements Part A","9 Financial statements Part B"],"maths":["Algebra and graphs","Coordinate geometry","Geometry","Mensuration","Number","Probability","Statistics","Transformations and vectors","Trigonometry"],"phys":["1.1 Physical quantities and measurement","1.2 Motion","1.3 Mass and weight","1.4 Density","1.5 Forces","1.6 Momentum","1.7 Energy, work and power","1.8 Pressure","2.1 Kinetic particle model of matter","2.2 Thermal properties and temperature","2.3 Transfer of thermal energy","3.1 General properties of waves","3.2 Light","3.3 Electromagnetic spectrum","3.4 Sound","4.1 Simple magnetism","4.2 Electrical quantities","4.3 Electric circuits","4.4 Electrical safety","4.5 Electromagnetic effects","5.1 The nuclear model of the atom","5.2 Radioactivity","6.1 Earth and the Solar System","6.2 Stars and the Universe"],"asacc":["1 Double-entry bookkeeping: cash transactions","10 Accruals and prepayments","11 Depreciation of non-current assets","12 Irrecoverable debts","13 Bank reconciliation statements","14 Control accounts","15 The correction of errors","16 Incomplete records","18 Partnership accounts","19 Partnership changes","2 Double-entry bookkeeping: credit transactions","20 Manufacturing accounts","21 Limited company accounts","22 Limited companies: further considerations","23 Non-profit making organisations","24 Statements of cash flows","25 Auditing and stewardship","26 International accounting standards","27 Computerised accounting systems","28 Business acquisition and merger","3 Books of prime entry","30 Accounting information for stakeholders","31 Analysis and communication of accounting information","32 Costing of materials and labour","33 Absorption costing","34 Unit, job and batch costing","35 Marginal costing","37 Budgeting and budgetary control","5 Classification of accounts and division of the ledger","6 The trial balance","7 Statement of profit or loss","8 Statements of financial position for sole traders","9 Accounting concepts"],"asecon":["1.1 Scarcity, choice and opportunity cost","1.2 Economic methodology","1.3 Factors of production","1.4 Resource allocation in different economic systems","1.5 Production possibility curves","1.6 Classification of goods and services","2.1 Demand and supply curves","2.2 Price elasticity, income elasticity and cross elasticity of demand","2.3 Price elasticity of supply","2.4 The interaction of demand and supply","2.5 Consumer and producer surplus","3.1 Reasons for government intervention in markets","3.2 Methods and effects of government intervention in markets","3.3 Addressing income and wealth inequality","4.1 National income statistics","4.2 Introduction to the circular flow of income","4.3 Aggregate demand and aggregate supply analysis","4.4 Economic growth","4.5 Unemployment","4.6 Price stability","5.1 Government macroeconomic policy objectives","5.2 Fiscal policy","5.3 Monetary policy","5.4 Supply-side policy","6.1 The reasons for international trade","6.2 Protectionism","6.3 Current account of the balance of payments","6.4 Exchange rates","6.5 Policies to correct imbalances in the current account"],"asbus":["1.1 Enterprise","1.2 Business structure","1.3 Size of business","1.4 Business objectives","1.5 Stakeholders in a business","2.1 Human resource management","2.2 Motivation","2.3 Management","3.1 The nature of marketing","3.2 Market research","3.3 The marketing mix","4.1 The nature of operations","4.2 Inventory management","4.3 Capacity utilisation and outsourcing","5.1 Business finance","5.2 Sources of finance","5.3 Forecasting and managing cash flows","5.4 Costs","5.5 Budgets"],"asmaths":["1.1 Quadratics","1.2 Functions","1.3 Coordinate geometry","1.4 Circular measure","1.5 Trigonometry","1.6 Series","1.7 Differentiation","1.8 Integration","4.1 Forces and equilibrium","4.2 Kinematics of motion in a straight line","4.3 Momentum","4.4 Newton's laws of motion","4.5 Energy, work and power","5.1 Representation of data","5.2 Permutations and combinations","5.3 Probability","5.4 Discrete random variables","5.5 The normal distribution"],"ascs":["1 Information representation","10 Data types and structures","11 Programming","12 Software development","2 Communication","3 Hardware","4 Processor fundamentals","5 System software","6 Security, privacy and data integrity","7 Ethics and ownership","8 Databases","9 Algorithm design and problem-solving"],"asphys":["1 Physical quantities and units","10 D.C. circuits","11 Particle physics","2 Kinematics","3 Dynamics","4 Forces, density and pressure","5 Work, energy and power","6 Deformation of solids","7 Waves","8 Superposition","9 Electricity"],"aschem":["1 Atomic structure","10 Group 2","11 Group 17","12 Nitrogen and sulfur","13 Introduction to organic chemistry","14 Hydrocarbons","15 Halogen compounds","16 Hydroxy compounds","17 Carbonyl compounds","18 Carboxylic acids and derivatives","19 Nitrogen compounds","2 Atoms, molecules and stoichiometry","20 Polymerisation","21 Organic synthesis","22 Analytical techniques","3 Chemical bonding","4 States of matter","5 Chemical energetics","6 Electrochemistry","7 Equilibria","8 Reaction kinetics","9 The Periodic Table: chemical periodicity"],"asbio":["1 Cell structure","10 Infectious diseases","11 Immunity","2 Biological molecules","3 Enzymes","4 Cell membranes and transport","5 The mitotic cell cycle","6 Nucleic acids and protein synthesis","7 Transport in plants","8 Transport in mammals","9 Gas exchange"],"alecon":["7.1 Utility","7.2 Indifference curves and budget lines","7.3 Efficiency and market failure","7.4 Private and social costs and benefits, externalities","7.5 Costs, revenue, profit and production","7.6 Market structures","7.7 Growth and survival of firms","7.8 Objectives and policies of firms","8.1 Government policies for efficient resource allocation","8.2 Equity and redistribution of income and wealth","8.3 Labour market forces and government intervention","9.0 National income statistics","9.1 The circular flow of income","9.2 Economic growth and sustainability","9.3 Employment and unemployment","9.4 Money and banking","10.1 Government macroeconomic policy objectives","10.2 Links between macroeconomic problems","10.3 Effectiveness of macroeconomic policy options","11.1 Policies to correct balance of payments disequilibrium","11.2 Exchange rates","11.3 Economic development","11.4 Characteristics of countries at different levels of development","11.5 Relationships between countries at different levels of development","11.6 Globalisation"],"albus":["6.1 External influences on business activity","6.2 External economic influences on business activity","7.1 Organisational structure","7.2 Business communication","7.3 Human resource strategy","7.4 Management and employee relations","8.1 Marketing analysis","8.2 Marketing strategy","9.1 Location and scale","9.2 Quality management","9.3 Operations strategy","9.4 Project management","10.1 Financial statements","10.2 Analysis of published accounts","10.3 Investment appraisal","10.4 Costs and budgets","11.1 Strategic analysis","11.2 Strategic choice","11.3 Strategic implementation"],"alacc":["1.1 Partnership accounts","1.2 Limited company accounts","1.3 Statement of cash flows","1.4 Business purchase and mergers","1.5 Analysis and interpretation of accounts","1.6 Accounting principles, standards and auditing","1.7 Manufacturing and incomplete records","2.1 Activity based costing","2.2 Budgeting and budgetary control","2.3 Standard costing","2.4 Investment appraisal","2.5 Marginal costing and decision making"],"almaths":["3.1 Algebra","3.2 Logarithmic and exponential functions","3.3 Trigonometry","3.4 Differentiation","3.5 Integration","3.6 Numerical solution of equations","3.7 Vectors","3.8 Differential equations","3.9 Complex numbers","6.1 The Poisson distribution","6.2 Linear combinations of random variables","6.3 Continuous random variables","6.4 Sampling and estimation","6.5 Hypothesis tests"],"alcs":["13 Data representation","14 Communication and internet technologies","15.1 Processors, parallel processing and virtual machines","15.2 Boolean algebra and logic circuits","16 System software","17 Security","18 Artificial intelligence","19 Computational thinking and problem-solving","20 Further programming"],"alphys":["12 Motion in a circle","13 Gravitational fields","14 Temperature","15 Ideal gases","16 Thermodynamics","17 Oscillations","18 Electric fields","19 Capacitance","20 Magnetic fields","21 Alternating currents","21b Electronics (2018-21 syllabus)","21c Communication (2018-21 syllabus)","22 Quantum physics","23 Nuclear physics","24 Medical physics","25 Astronomy and cosmology"],"alchem":["23 Chemical energetics","24 Electrochemistry","25 Equilibria","26 Reaction kinetics","27 Group 2","28 Chemistry of transition elements","29 Introduction to A Level organic chemistry","30 Hydrocarbons (arenes)","31 Halogen compounds","32 Hydroxy compounds","33 Carboxylic acids and derivatives","34 Nitrogen compounds","35 Polymerisation","36 Organic synthesis","37 Analytical techniques"],"albio":["12 Energy and respiration","13 Photosynthesis","14 Homeostasis","15 Control and coordination","16 Inheritance","17 Selection and evolution","18 Classification, biodiversity and conservation","19 Genetic technology"]};
   var FAM = { business: ['bus', 'asbus', 'albus'], economics: ['econ', 'asecon', 'alecon'], accounting: ['acc', 'asacc', 'alacc'], maths: ['maths', 'asmaths', 'almaths'],
     physics: ['phys', 'asphys', 'alphys'], chemistry: ['chem', 'aschem', 'alchem'], biology: ['bio', 'asbio', 'albio'], english: ['eng'], cs: ['cs', 'ascs', 'alcs'] };
   var ALIAS = [['computer science', 'cs'], ['comp sci', 'cs'], ['compsci', 'cs'], ['business studies', 'business'], ['business', 'business'], ['bus', 'business'], ['bs', 'business'],
@@ -19498,7 +19547,7 @@ function showAuthWall() {
   var SES = { s: 'May/June', w: 'Oct/Nov', m: 'Feb/March' };
   var entries = null, results = [], sel = 0;
 
-  function lvOf(k) { return PP_SUBJECTS[k] ? ppLevelOf(k) : (/^as/.test(k) ? 'as' : 'igcse'); }
+  function lvOf(k) { return PP_SUBJECTS[k] ? ppLevelOf(k) : (/^as/.test(k) ? 'as' : /^al/.test(k) ? 'al' : 'igcse'); }
   function subjName(k) {
     if (PP_SUBJECTS[k]) return PP_SUBJECTS[k].name + ' ' + PP_SUBJECTS[k].code;
     return k;
@@ -19559,7 +19608,7 @@ function showAuthWall() {
     keys = keys.filter(function (k) { return pool(k); });
     if (r.lv) keys = keys.filter(function (k) { return lvOf(k) === r.lv; });
     var cur = typeof siteLevel !== 'undefined' && siteLevel ? siteLevel : 'igcse';
-    var rank = function (k) { var l = lvOf(k); return l === cur ? 0 : (l === 'al' && cur === 'as') ? 1 : 2; };
+    var rank = function (k) { var l = lvOf(k); return l === cur ? 0 : ((l === 'al' && cur === 'as') || (l === 'as' && cur === 'al')) ? 1 : 2; };
     keys.sort(function (a, b) { return rank(a) - rank(b); });
     return keys;
   }
@@ -19634,7 +19683,7 @@ function showAuthWall() {
 
   function goPP(k, year, s, p) {
     srClose();
-    if (typeof setLevel === 'function') setLevel(lvOf(k) === 'al' ? 'as' : lvOf(k), true);
+    if (typeof setLevel === 'function') setLevel(lvOf(k), true);
     ppSubject = k;
     showPastPapers();
     if (year) ppSetYear(String(year));

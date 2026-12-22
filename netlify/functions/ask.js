@@ -26,7 +26,15 @@ const SUBJECTS = {
   ascs:    'Cambridge International AS Level Computer Science (9618)',
   asphys:  'Cambridge International AS Level Physics (9702)',
   aschem:  'Cambridge International AS Level Chemistry (9701)',
-  asbio:   'Cambridge International AS Level Biology (9700)'
+  asbio:   'Cambridge International AS Level Biology (9700)',
+  alecon:  'Cambridge International A Level Economics (9708)',
+  albus:   'Cambridge International A Level Business (9609)',
+  alacc:   'Cambridge International A Level Accounting (9706)',
+  almaths: 'Cambridge International A Level Mathematics (9709)',
+  alcs:    'Cambridge International A Level Computer Science (9618)',
+  alphys:  'Cambridge International A Level Physics (9702)',
+  alchem:  'Cambridge International A Level Chemistry (9701)',
+  albio:   'Cambridge International A Level Biology (9700)'
 };
 
 function json(statusCode, body) {
